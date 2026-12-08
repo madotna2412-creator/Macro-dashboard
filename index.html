@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="미국 거시 지표 실측치와 3×3 매크로 국면 표, FOMC·CPI 등 주요 일정을 한 화면에 정리한 대시보드 (기준 2026-12-08)." />
+<meta name="color-scheme" content="light dark" />
+<title>거시·매크로 국면 대시보드</title>
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --ink: #16181d;
+    --ink-muted: #5c6270;
+    --line: #e2dfd5;
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.10);
+    --hot: #c2410c;
+    --hot-soft: rgba(194, 65, 12, 0.12);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.12);
+    --good: #15803d;
+    --good-soft: rgba(21, 128, 61, 0.12);
+    --bad: #b91c1c;
+    --bad-soft: rgba(185, 28, 28, 0.10);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --surface: #161b22;
+      --surface-2: #1f252e;
+      --ink: #eef1f6;
+      --ink-muted: #9aa3b2;
+      --line: #29303b;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --hot: #fb923c;
+      --hot-soft: rgba(251, 146, 60, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --good: #4ade80;
+      --good-soft: rgba(74, 222, 128, 0.14);
+      --bad: #f87171;
+      --bad-soft: rgba(248, 113, 113, 0.14);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Header */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--hot-soft);
+    color: var(--hot);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Layout grid on wide screens */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 820px) {
+    .main-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 3x3 Matrix */
+  .matrix-wrap {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .y-axis {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+  .matrix-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-left: 42px;
+    margin-bottom: 4px;
+  }
+  .col-lbl {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .cell {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 76px;
+  }
+  .cell:active { transform: scale(0.98); }
+  .cell .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+  .cell .name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .cell.current {
+    background: var(--hot-soft);
+    border: 2px solid var(--hot);
+  }
+  .cell.current .tag { color: var(--hot); font-weight: 700; }
+  .cell.watch {
+    background: var(--warn-soft);
+    border: 1.5px dashed var(--warn);
+  }
+  .cell.selected:not(.current) {
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+  }
+  .regime-detail {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .regime-detail strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
+
+  /* Upcoming Events */
+  .events {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ev {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .ev-name { font-weight: 700; font-size: 13.5px; }
+  .ev-note { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .ev-time {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Filter tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Indicator cards grid */
+  .ind-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .ind-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .ind {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .ind-cat {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+  .ind-name {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .ind-val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .ind-sub {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+  .up { color: var(--hot); }
+  .down { color: var(--good); }
+  .fear { color: var(--bad); }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-2);
+  }
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .notice strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="kicker">US MACRO &amp; MARKET REGIME</div>
+      <h1>거시·매크로 국면 대시보드</h1>
+    </div>
+    <div class="meta">
+      <span>기준 2026-12-08 14:30 KST</span>
+      <span class="pill"><span class="dot"></span>과열·리플레이션 (스태그 경계)</span>
+    </div>
+  </header>
+
+  <section class="main-grid">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">3×3 매크로 국면 표</h2>
+        <span class="card-sub">칸을 눌러 설명 보기</span>
+      </div>
+      <div class="matrix-cols">
+        <div class="col-lbl">성장 강함</div>
+        <div class="col-lbl">성장 둔화</div>
+        <div class="col-lbl">경기 침체</div>
+      </div>
+      <div class="matrix-wrap">
+        <div class="y-axis">물가 (상승 ↑ · 안정 · 하락 ↓)</div>
+        <div class="matrix-grid" id="matrixGrid"></div>
+      </div>
+      <div class="regime-detail" id="regimeDetail"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">이번 주·연말 핵심 일정 (KST)</h2>
+        <span class="card-sub">이벤트 밀집 구간</span>
+      </div>
+      <div class="events">
+        <div class="ev">
+          <div>
+            <div class="ev-name">FOMC 금리 결정 · 점도표</div>
+            <div class="ev-note">현재 목표금리 3.75~4.00%, 성명 발표</div>
+          </div>
+          <div class="ev-time">12/10 04:00</div>
+        </div>
+        <div class="ev">
+          <div>
+            <div class="ev-name">11월 CPI 발표</div>
+            <div class="ev-note">이번 달부터 YoY 정상 산출 예정</div>
+          </div>
+          <div class="ev-time">12/10 22:30</div>
+        </div>
+        <div class="ev">
+          <div>
+            <div class="ev-name">11월 PPI 발표</div>
+            <div class="ev-note">10월 +6.5% YoY 이후 추세 확인</div>
+          </div>
+          <div class="ev-time">12/15</div>
+        </div>
+        <div class="ev">
+          <div>
+            <div class="ev-name">미시간대 소비자심리 최종치</div>
+            <div class="ev-note">12월 예비 55.7 / 1년 기대 3.5%</div>
+          </div>
+          <div class="ev-time">12/18</div>
+        </div>
+        <div class="ev">
+          <div>
+            <div class="ev-name">11월 PCE 물가</div>
+            <div class="ev-note">연준 선호 물가지표 (10월 +3.8% YoY)</div>
+          </div>
+          <div class="ev-time">12/23</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">전체 20</button>
+      <button class="tab" data-cat="inflation">물가</button>
+      <button class="tab" data-cat="growth">성장·고용</button>
+      <button class="tab" data-cat="rates">금리·신용</button>
+      <button class="tab" data-cat="market">시장·원자재</button>
+    </div>
+  </section>
+
+  <section class="ind-grid" id="indGrid"></section>
+
+  <div class="footnote">
+    • <strong>10월 CPI YoY 공백 안내:</strong> 2025년 10월 미국 정부 셧다운으로 조사 지수가 비어 있어 BLS가 10월 YoY를 발표하지 않았습니다(직전 9월 YoY +3.74%, 근원 +2.56%). 11월분(12/10)부터 정상 산출됩니다.<br>
+    • <strong>해석 구분:</strong> 3×3 국면 진단은 위 실측 지표(GDP +4.3%, 물가 재상승, 11월 비농업 -6k, 금리 5%대·HY 스프레드 3.55%p) 위에 얹은 해석입니다.
+  </div>
+
+  <div class="notice">
+    <span>📌</span>
+    <div><strong>데이터 업데이트 및 텔레그램 알림 설정은 피클 채팅에서 요청할 수 있습니다.</strong><br>
+    지표 새로고침, 국면 판단 변경, 정기 알림 주기 조정 모두 채팅으로 말씀하시면 반영해 드립니다.</div>
+  </div>
+</div>
+
+<script>
+  const REGIMES = [
+    {
+      id: "reflation", tag: "현재 위치", name: "과열 · 리플레이션", cls: "current",
+      desc: "성장 강함 × 물가 상승. 실질 GDP(Q3 +4.3%)는 탄탄하지만 CPI·PPI(+6.5%)·PCE(+3.8%)가 모두 오름세라 금리 인하 여력이 좁아진 구간입니다."
+    },
+    {
+      id: "stagflation", tag: "경계 구간", name: "스태그플레이션", cls: "watch",
+      desc: "성장 둔화 × 물가 상승. 11월 비농업 고용(-6,000명)과 9·10월 하향 수정이 이어지면 현재 위치에서 이 칸으로 넘어갈 수 있습니다."
+    },
+    {
+      id: "slumpflation", tag: "침체+물가", name: "고물가 침체", cls: "",
+      desc: "경기 침체 × 물가 상승. 공급 충격 등으로 경기는 꺾이는데 물가는 잡히지 않는 가장 까다로운 국면입니다."
+    },
+    {
+      id: "goldilocks", tag: "이상적", name: "골디락스", cls: "",
+      desc: "성장 강함 × 물가 안정. 성장은 견조하고 인플레는 목표치 부근에서 안정돼 위험자산에 가장 우호적인 구간입니다."
+    },
+    {
+      id: "softlanding", tag: "중립", name: "연착륙 · 균형", cls: "",
+      desc: "성장 둔화 × 물가 안정. 경기 열기가 서서히 식으며 물가도 안정되는 완만한 전환 구간입니다."
+    },
+    {
+      id: "recession", tag: "침체", name: "일반 경기침체", cls: "",
+      desc: "경기 침체 × 물가 안정. 수요 둔화로 기업 실적 압력이 커지고 중앙은행의 완화 전환이 논의되는 구간입니다."
+    },
+    {
+      id: "boom_disinf", tag: "생산성 호황", name: "디스인플레 호황", cls: "",
+      desc: "성장 강함 × 물가 하락. 생산성 개선이나 공급 확대로 성장은 빠른데 물가는 내려가는 구간입니다."
+    },
+    {
+      id: "cooling_disinf", tag: "완화 기대", name: "둔화 · 디스인플레", cls: "",
+      desc: "성장 둔화 × 물가 하락. 물가가 빠르게 꺾여 금리 인하와 채권 강세 기대가 커지는 구간입니다."
+    },
+    {
+      id: "deflation", tag: "위축", name: "디플레이션 침체", cls: "",
+      desc: "경기 침체 × 물가 하락. 수요 급랭과 함께 위험 회피, 안전자산(국채·현금) 선호가 강해지는 구간입니다."
+    }
+  ];
+
+  const INDICATORS = [
+    { cat: "inflation", label: "물가 · 10월", name: "CPI (MoM / 근원)", val: "+0.4% / +0.3%", sub: "10월 YoY 미발표 (9월 +3.74%)" },
+    { cat: "inflation", label: "물가 · 10월", name: "PPI 최종수요 YoY", val: "+6.5%", cls: "up", sub: "MoM +0.3% · 근원 +4.9% YoY" },
+    { cat: "inflation", label: "물가 · 10월", name: "PCE 물가 YoY", val: "+3.8%", cls: "up", sub: "근원 +3.3% YoY · MoM +0.3%" },
+    { cat: "inflation", label: "심리 · 12월 예비", name: "미시간대 소비자심리", val: "55.7", sub: "전월 51.5 · 1년 기대인플레 3.5%" },
+
+    { cat: "growth", label: "성장 · Q3 2차", name: "미국 실질 GDP", val: "+4.3%", cls: "down", sub: "Q2 +2.2% (11/25 BEA)" },
+    { cat: "growth", label: "고용 · 11월", name: "비농업 고용 (NFP)", val: "-6,000명", cls: "fear", sub: "12개월 평균 +67k · 9·10월 하향" },
+    { cat: "growth", label: "고용 · 11월", name: "미국 실업률", val: "4.0%", sub: "전년 4.5% · 시간당임금 +3.0% YoY" },
+    { cat: "rates", label: "정책금리", name: "연방기금 목표금리", val: "3.75~4.00%", sub: "12/8~9 FOMC 대기" },
+
+    { cat: "rates", label: "국채 · 12/07", name: "미 국채 2년물 (2Y)", val: "4.79%", sub: "미 재무부 일별 종가" },
+    { cat: "rates", label: "국채 · 12/07", name: "미 국채 10년물 (10Y)", val: "5.01%", cls: "up", sub: "30Y 5.37% · 실질10Y 2.90%" },
+    { cat: "rates", label: "커브 · 12/07", name: "장단기 금리차 (10Y-2Y)", val: "+22bp", sub: "10Y-3M +64bp (정상화)" },
+    { cat: "rates", label: "신용 · 12/04", name: "하이일드 스프레드 (HY)", val: "3.55%p", sub: "IG 0.94%p · BBB 1.18%p (타이트)" },
+
+    { cat: "market", label: "변동성 · 12/07", name: "VIX 지수", val: "23.26", cls: "up", sub: "전일비 +7.3%" },
+    { cat: "market", label: "심리 · 12/08", name: "CNN 공포탐욕지수", val: "31.97", cls: "fear", sub: "공포 구간 (전주 32.5 · 전월 24.4)" },
+    { cat: "market", label: "지수 · 12/08", name: "나스닥100 선물 (NQ=F)", val: "26,659.5", sub: "+0.6% (1주 -3.3%)" },
+    { cat: "market", label: "지수 · 12/07", name: "S&P 500", val: "7,222.54", cls: "fear", sub: "전일비 -1.02%" },
+
+    { cat: "market", label: "원자재 · 12/08", name: "WTI 원유", val: "$81.32", sub: "-0.3% (1개월 -10.5%)" },
+    { cat: "market", label: "원자재 · 12/08", name: "구리 선물 (HG=F)", val: "$5.62/lb", sub: "+2.8% (1개월 -9.6%)" },
+    { cat: "market", label: "농산물 · 12/08", name: "옥수수 선물", val: "459.25¢", sub: "+3.6%" },
+    { cat: "market", label: "농산물 · 12/08", name: "소맥(밀) 선물", val: "584.5¢", sub: "+5.7% · DBA 26.43" }
+  ];
+
+  let selectedId = "reflation";
+  let activeCat = "all";
+
+  function renderMatrix() {
+    const grid = document.getElementById("matrixGrid");
+    grid.innerHTML = "";
+    REGIMES.forEach((r) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cell " + r.cls + (r.id === selectedId ? " selected" : "");
+      btn.innerHTML = `<span class="tag">${r.tag}</span><span class="name">${r.name}</span>`;
+      btn.addEventListener("click", () => {
+        selectedId = r.id;
+        renderMatrix();
+      });
+      grid.appendChild(btn);
+    });
+    const cur = REGIMES.find((r) => r.id === selectedId) || REGIMES[0];
+    document.getElementById("regimeDetail").innerHTML = `<strong>${cur.name} (${cur.tag})</strong>${cur.desc}`;
+  }
+
+  function renderIndicators() {
+    const grid = document.getElementById("indGrid");
+    grid.innerHTML = "";
+    const list = activeCat === "all" ? INDICATORS : INDICATORS.filter((x) => x.cat === activeCat);
+    list.forEach((x) => {
+      const el = document.createElement("div");
+      el.className = "ind";
+      el.innerHTML = `
+        <div class="ind-cat">${x.label}</div>
+        <div class="ind-name">${x.name}</div>
+        <div class="ind-val ${x.cls || ""}">${x.val}</div>
+        <div class="ind-sub">${x.sub}</div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  document.getElementById("tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".tab");
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+    renderIndicators();
+  });
+
+  renderMatrix();
+  renderIndicators();
+</script>
+</body>
+</html>
