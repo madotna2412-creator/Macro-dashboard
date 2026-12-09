@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="미국 거시 지표 실측치와 3×3 매크로 국면 표, FOMC·CPI 등 주요 일정을 한 화면에 정리한 대시보드 (기준 2026-12-09 08:05 KST)." />
+<meta name="description" content="미국 거시 지표 실측치와 3×3 매크로 국면 표, FOMC·CPI 등 주요 일정을 한 화면에 정리한 대시보드(수집 시각은 상단 기준 표시)." />
 <meta name="color-scheme" content="light dark" />
 <title>거시·매크로 국면 대시보드</title>
 <style>
@@ -338,6 +338,35 @@
   .down { color: var(--good); }
   .fear { color: var(--bad); }
 
+  /* 금리 3단(명목=실질+기대) 카드 */
+  .ind-wide { grid-column: span 2; }
+  .triad {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .triad > div {
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .triad span {
+    font-size: 10px;
+    line-height: 1.2;
+    color: var(--ink-muted);
+  }
+  .triad b {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
   .footnote {
     font-size: 12px;
     color: var(--ink-muted);
@@ -369,7 +398,7 @@
       <h1>거시·매크로 국면 대시보드</h1>
     </div>
     <div class="meta">
-      <span>기준 2026-12-09 08:05 KST</span>
+      <span>기준 2026-12-09 13:30 KST·수집</span>
       <span class="pill"><span class="dot"></span>과열·리플레이션 (스태그 경계)</span>
     </div>
   </header>
@@ -446,7 +475,7 @@
 
   <section>
     <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all">전체 20</button>
+      <button class="tab active" data-cat="all">전체 27</button>
       <button class="tab" data-cat="inflation">물가</button>
       <button class="tab" data-cat="growth">성장·고용</button>
       <button class="tab" data-cat="rates">금리·신용</button>
@@ -458,7 +487,9 @@
 
   <div class="footnote">
     • <strong>10월 CPI YoY 공백 안내:</strong> 2025년 10월 미국 정부 셧다운으로 조사 지수가 비어 있어 BLS가 10월 YoY를 발표하지 않았습니다(직전 9월 YoY +3.74%, 근원 +2.56%). 11월분(12/10)부터 정상 산출됩니다.<br>
-    • <strong>해석 구분:</strong> 3×3 국면 진단은 위 실측 지표(GDP +4.3%, 물가 재상승, 11월 비농업 -6k, 금리 5%대·HY 스프레드 3.55%p) 위에 얹은 해석입니다.
+    • <strong>해석 구분:</strong> 3×3 국면 진단은 위 실측 지표(GDP +4.3%, 물가 재상승, 11월 비농업 -6k, 금리 5%대·HY 스프레드 3.55%p) 위에 얹은 해석입니다.<br>
+    • <strong>새 지표 읽는 법:</strong> 10Y 명목 = 실질금리(TIPS) + 기대인플레(BEI). 실질금리가 오르면 긴축 부담, BEI가 오르면 물가 기대 상승입니다. ISM은 50 위면 확장·아래면 위축(제조업은 47.5가 경기 전체 기준선). 주간 청구건수는 4주평균으로 추세를 봅니다.<br>
+    • <strong>국면 판정과의 관계:</strong> 국면 표의 성장 칸은 GDP·고용이, 물가 칸은 CPI·PPI·PCE가 정합니다. 새로 넣은 실질금리·BEI·ISM·청구건수·달러·NFIB는 그 판단을 뒷받침하는 보조 지표이고, 3×3 판정 로직 자체는 바꾸지 않았습니다.
   </div>
 
   <div class="notice">
@@ -508,7 +539,78 @@
     }
   ];
 
-  const INDICATORS = [
+  /* AUTO-DATA-START */
+const LIVE = {
+  "as_of": "2026-12-09 13:30",
+  "real10": {
+    "date": "2026-12-08",
+    "value": 2.88,
+    "prev": 2.89,
+    "m1": 2.78,
+    "m1_date": "2026-11-10",
+    "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
+    "stale": null
+  },
+  "bei": {
+    "date": "2026-12-08",
+    "value": 2.13,
+    "prev": 2.12,
+    "m1": 2.2,
+    "m1_date": "2026-11-10",
+    "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
+    "stale": null
+  },
+  "nominal10": {
+    "date": "2026-12-08",
+    "value": 5.01
+  },
+  "claims": {
+    "week": "2026-11-28",
+    "value": 181000,
+    "prev": 191000,
+    "ma4": 194000,
+    "release": "2026-12-03",
+    "src": "DOL ETA 주간 실업수당 보도자료",
+    "stale": null
+  },
+  "ism_mfg": {
+    "period": "2026-11",
+    "value": 55.4,
+    "prev": 55.5,
+    "months": 11,
+    "release": "2026-12-01",
+    "source": "ISM Manufacturing PMI (ismworld.org, 2026-11-28 조사분)"
+  },
+  "ism_svc": {
+    "period": "2026-11",
+    "value": 55.8,
+    "prev": 54.5,
+    "months": 29,
+    "release": "2026-12-03",
+    "source": "ISM Services PMI (ismworld.org)"
+  },
+  "nfib": {
+    "period": "2026-11",
+    "value": 95.2,
+    "prev": 97.8,
+    "forecast": 98.0,
+    "release": "2026-12-08",
+    "source": "NFIB Small Business Economic Trends 2026-11 (2024-10 이후 최저, 53년 평균 98.0 하회)"
+  },
+  "dxy": {
+    "date": "2026-12-09",
+    "value": 104.725,
+    "chg": -0.01
+  },
+  "usdkrw": {
+    "date": "2026-12-09",
+    "value": 1318.58,
+    "chg": 0.52
+  }
+};
+/* AUTO-DATA-END */
+
+  const INDICATORS_BASE = [
     { cat: "inflation", label: "물가 · 10월", name: "CPI (MoM / 근원)", val: "+0.4% / +0.3%", sub: "10월 YoY 미발표 (9월 +3.74%)" },
     { cat: "inflation", label: "물가 · 10월", name: "PPI 최종수요 YoY", val: "+6.5%", cls: "up", sub: "MoM +0.3% · 근원 +4.9% YoY" },
     { cat: "inflation", label: "물가 · 10월", name: "PCE 물가 YoY", val: "+3.8%", cls: "up", sub: "근원 +3.3% YoY · MoM +0.3%" },
@@ -535,6 +637,108 @@
     { cat: "market", label: "농산물 · 12/08", name: "소맥(밀) 선물", val: "580.75¢", sub: "전일비 +5.07%" }
   ];
 
+  const NO = "미확인";
+  const nfmt = (v, d = 2) => (v === null || v === undefined) ? NO
+    : Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const chgTxt = (v, d = 2, unit = "%p") => {
+    if (v === null || v === undefined) return "";
+    if (Math.abs(v) < 0.005) return "보합";
+    return (v > 0 ? "▲" : "▼") + nfmt(Math.abs(v), d) + unit;
+  };
+  const diff = (a, b) => (a === null || a === undefined || b === null || b === undefined) ? null : a - b;
+
+  // 2026-12-09 추가 지표 7장 (LIVE는 notes/fetch_macro.py가 매일 주입)
+  function buildExtra(L) {
+    if (!L || !L.as_of) return [];
+    const out = [];
+    const isoMD = (s) => (!s ? "" : s.slice(5, 7).replace(/^0/, "") + "/" + s.slice(8, 10));
+    const staleTxt = (o) => (o && o.stale ? " · 직전값" : "");
+
+    const r = L.real10 || {}, b = L.bei || {}, nm = L.nominal10 || {};
+    if (r.value != null && b.value != null) {
+      const dr = diff(r.value, r.prev), db = diff(b.value, b.prev);
+      out.push({
+        type: "triad", cats: ["rates", "inflation"],
+        label: "금리 3단 · " + isoMD(r.date) + " (재무부)",
+        name: "명목 10Y = 실질 + 기대인플레",
+        cells: [
+          { k: "명목 10Y", v: nfmt(nm.value) + "%", c: "" },
+          { k: "실질 10Y (TIPS)", v: nfmt(r.value) + "%", c: dr > 0 ? "up" : (dr < 0 ? "down" : "") },
+          { k: "기대인플레 (BEI)", v: nfmt(b.value) + "%", c: db > 0 ? "up" : (db < 0 ? "down" : "") }
+        ],
+        sub: "전일 대비 실질 " + (chgTxt(dr) || "-") + " · 기대 " + (chgTxt(db) || "-")
+          + (r.m1 != null ? " · 1개월 전 실질 " + nfmt(r.m1) + "%" : "") + staleTxt(r)
+      });
+    }
+
+    const ism = (d, title) => {
+      if (!d || d.value == null) {
+        return { cat: "growth", label: "ISM · 미확인", name: title, val: NO, sub: "다음 발표 확인 후 갱신" };
+      }
+      const dd = diff(d.value, d.prev);
+      const exp = d.value >= 50;
+      return {
+        cat: "growth", label: "ISM · " + (d.period || "") + (d.release ? " · " + isoMD(d.release) + " 발표" : ""),
+        name: title,
+        val: nfmt(d.value, 1),
+        cls: exp ? "up" : "fear",
+        sub: "50 기준 " + (exp ? "확장" : "위축") + (d.months ? " " + d.months + "개월째" : "")
+          + " · 전월 " + (d.prev != null ? nfmt(d.prev, 1) : NO)
+          + (dd != null ? " (" + chgTxt(dd, 1, "p") + ")" : "")
+      };
+    };
+    out.push(ism(L.ism_mfg, "ISM 제조업 PMI"));
+    out.push(ism(L.ism_svc, "ISM 서비스업 PMI"));
+
+    const c = L.claims || {};
+    if (c.value != null) {
+      const dc = diff(c.value, c.prev);
+      out.push({
+        cat: "growth", label: "고용 · " + isoMD(c.week) + " 주간",
+        name: "주간 신규 실업수당 청구",
+        val: Number(c.value).toLocaleString("en-US"),
+        cls: dc > 0 ? "fear" : (dc < 0 ? "down" : ""),
+        sub: "전주 " + (c.prev != null ? Number(c.prev).toLocaleString("en-US") : NO)
+          + (dc != null ? " (" + (dc > 0 ? "+" : "") + dc.toLocaleString("en-US") + ")" : "")
+          + (c.ma4 != null ? " · 4주평균 " + Number(c.ma4).toLocaleString("en-US") : "")
+          + (c.release ? " · " + isoMD(c.release) + " 발표" : "") + staleTxt(c)
+      });
+    } else {
+      out.push({ cat: "growth", label: "고용 · 미확인", name: "주간 신규 실업수당 청구", val: NO, sub: "매주 목요일 발표" });
+    }
+
+    const dxy = L.dxy || {}, krw = L.usdkrw || {};
+    out.push({
+      cat: "market", label: "달러 · " + isoMD(dxy.date),
+      name: "달러 인덱스 (DXY)",
+      val: dxy.value != null ? nfmt(dxy.value, 2) : NO,
+      cls: dxy.chg > 0 ? "up" : (dxy.chg < 0 ? "down" : ""),
+      sub: dxy.chg != null ? "전일비 " + chgTxt(dxy.chg, 2, "%") : "전일비 미확인"
+    });
+    out.push({
+      cat: "market", label: "환율 · " + isoMD(krw.date),
+      name: "원/달러 환율",
+      val: krw.value != null ? nfmt(krw.value, 2) + "원" : NO,
+      cls: krw.chg > 0 ? "fear" : (krw.chg < 0 ? "down" : ""),
+      sub: krw.chg != null ? "전일비 " + chgTxt(krw.chg, 2, "%") : "전일비 미확인"
+    });
+
+    const nf = L.nfib || {};
+    out.push({
+      cat: "market",
+      label: "심리 · " + (nf.period ? nf.period + (nf.release ? " · " + isoMD(nf.release) + " 발표" : "") : "미확인"),
+      name: "NFIB 소기업 낙관지수",
+      val: nf.value != null ? nfmt(nf.value, 1) : NO,
+      cls: nf.value != null && nf.value < 98 ? "fear" : "",
+      sub: nf.value != null
+        ? "전월 " + nfmt(nf.prev, 1) + " · 예상 " + nfmt(nf.forecast, 1) + " · 53년 평균 98.0"
+        : "월 1회(둘째 화요일) 발표"
+    });
+    return out;
+  }
+
+  const INDICATORS = INDICATORS_BASE.concat(buildExtra(LIVE));
+
   let selectedId = "reflation";
   let activeCat = "all";
 
@@ -559,16 +763,27 @@
   function renderIndicators() {
     const grid = document.getElementById("indGrid");
     grid.innerHTML = "";
-    const list = activeCat === "all" ? INDICATORS : INDICATORS.filter((x) => x.cat === activeCat);
+    const list = activeCat === "all"
+      ? INDICATORS
+      : INDICATORS.filter((x) => (x.cats || [x.cat]).includes(activeCat));
     list.forEach((x) => {
       const el = document.createElement("div");
-      el.className = "ind";
-      el.innerHTML = `
-        <div class="ind-cat">${x.label}</div>
-        <div class="ind-name">${x.name}</div>
-        <div class="ind-val ${x.cls || ""}">${x.val}</div>
-        <div class="ind-sub">${x.sub}</div>
-      `;
+      el.className = "ind" + (x.type === "triad" ? " ind-wide" : "");
+      if (x.type === "triad") {
+        el.innerHTML = `
+          <div class="ind-cat">${x.label}</div>
+          <div class="ind-name">${x.name}</div>
+          <div class="triad">${x.cells.map((c) => `<div><span>${c.k}</span><b class="${c.c || ""}">${c.v}</b></div>`).join("")}</div>
+          <div class="ind-sub">${x.sub}</div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="ind-cat">${x.label}</div>
+          <div class="ind-name">${x.name}</div>
+          <div class="ind-val ${x.cls || ""}">${x.val}</div>
+          <div class="ind-sub">${x.sub}</div>
+        `;
+      }
       grid.appendChild(el);
     });
   }
