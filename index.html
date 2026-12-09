@@ -271,6 +271,14 @@
   }
   .axis-note b { color: var(--ink); font-weight: 700; }
 
+  @media (max-width: 430px) {
+    .m2-wrap { grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+    .m2-cell { padding: 10px 9px 10px 11px; min-height: 108px; }
+    .m2-cell .m2-name { font-size: 13px; gap: 5px; }
+    .m2-cell .m2-oneline { font-size: 10.5px; }
+    .m2-rowhead { font-size: 9.5px; }
+  }
+
   /* ---------- 국면 상세 ---------- */
   .rg-card { border-top: 3px solid var(--rg, var(--hot)); }
   .rg-title-row {
