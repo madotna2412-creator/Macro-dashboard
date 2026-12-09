@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="미국 거시 지표 실측치와 3×3 매크로 국면 표, FOMC·CPI 등 주요 일정을 한 화면에 정리한 대시보드(수집 시각은 상단 기준 표시)." />
+<meta name="description" content="미국 거시 지표 실측치와 2×2 매크로 국면 표(골디락스·리플레이션·스태그플레이션·디플레이션), 경기 순환 4단계와 현재 위치, FOMC·CPI 등 주요 일정을 한 화면에 정리한 대시보드(수집 시각은 상단 기준 표시)." />
 <meta name="color-scheme" content="light dark" />
 <title>거시·매크로 국면 대시보드</title>
 <style>
@@ -24,6 +24,8 @@
     --good-soft: rgba(21, 128, 61, 0.12);
     --bad: #b91c1c;
     --bad-soft: rgba(185, 28, 28, 0.10);
+    --cool: #0e7490;
+    --cool-soft: rgba(14, 116, 144, 0.12);
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
@@ -45,6 +47,8 @@
       --good-soft: rgba(74, 222, 128, 0.14);
       --bad: #f87171;
       --bad-soft: rgba(248, 113, 113, 0.14);
+      --cool: #38bdf8;
+      --cool-soft: rgba(56, 189, 248, 0.14);
     }
   }
 
@@ -125,9 +129,9 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  @media (min-width: 820px) {
+  @media (min-width: 860px) {
     .main-grid {
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.02fr 0.98fr;
       align-items: start;
     }
   }
@@ -145,6 +149,7 @@
     align-items: baseline;
     gap: 8px;
     margin-bottom: 12px;
+    flex-wrap: wrap;
   }
   .card-title {
     margin: 0;
@@ -156,95 +161,477 @@
     color: var(--ink-muted);
   }
 
-  /* 3x3 Matrix */
-  .matrix-wrap {
+  /* ---------- 2×2 국면 표 ---------- */
+  .m2-wrap {
     display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 6px;
+    grid-template-columns: 38px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
     align-items: stretch;
   }
-  .y-axis {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+  .m2-corner { min-height: 1px; }
+  .m2-colhead {
     text-align: center;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--ink-muted);
-    letter-spacing: 0.06em;
+    padding: 1px 0 3px;
+    letter-spacing: -0.01em;
   }
-  .matrix-cols {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    margin-left: 42px;
-    margin-bottom: 4px;
-  }
-  .col-lbl {
+  .m2-rowhead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
+    line-height: 1.3;
     color: var(--ink-muted);
+    letter-spacing: -0.02em;
+    word-break: keep-all;
   }
-  .matrix-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-  }
-  .cell {
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    border-radius: 10px;
-    padding: 10px 8px;
-    text-align: left;
-    cursor: pointer;
-    color: var(--ink);
-    font-family: inherit;
-    transition: transform 0.12s ease, border-color 0.12s ease;
+  .m2-cell {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    min-height: 76px;
+    gap: 5px;
+    min-height: 118px;
+    padding: 12px 11px 12px 13px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
   }
-  .cell:active { transform: scale(0.98); }
-  .cell .tag {
+  .m2-cell:active { transform: scale(0.985); }
+  .m2-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .m2-cell .m2-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .m2-cell .m2-name::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--q, var(--ink-muted));
+    flex: 0 0 auto;
+  }
+  .m2-cell .m2-formula {
     font-family: var(--mono);
-    font-size: 10px;
+    font-size: 10.5px;
     color: var(--ink-muted);
+    letter-spacing: -0.02em;
   }
-  .cell .name {
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.25;
+  .m2-cell .m2-oneline {
+    font-size: 11px;
+    line-height: 1.42;
+    color: var(--ink-muted);
+    letter-spacing: -0.01em;
   }
-  .cell.current {
+  .m2-cell.q-gold { --q: var(--good); border-left-color: var(--good); }
+  .m2-cell.q-refl { --q: var(--hot); border-left-color: var(--hot); }
+  .m2-cell.q-stag { --q: var(--warn); border-left-color: var(--warn); }
+  .m2-cell.q-defl { --q: var(--cool); border-left-color: var(--cool); }
+  .m2-cell.current {
     background: var(--hot-soft);
     border: 2px solid var(--hot);
+    border-left-width: 4px;
   }
-  .cell.current .tag { color: var(--hot); font-weight: 700; }
-  .cell.watch {
-    background: var(--warn-soft);
-    border: 1.5px dashed var(--warn);
-  }
-  .cell.selected:not(.current) {
-    border: 2px solid var(--accent);
+  .m2-cell.watch { border-left-style: dashed; }
+  .m2-cell.sel:not(.current) {
     background: var(--accent-soft);
+    border-color: var(--accent);
+    border-left-width: 4px;
   }
-  .regime-detail {
-    margin-top: 12px;
-    padding: 12px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    font-size: 13px;
+  .m2-badge {
+    align-self: flex-start;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: var(--hot);
+    color: #fff;
+  }
+  .m2-badge.alt { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+  .axis-note {
+    margin-top: 11px;
+    font-size: 11px;
     line-height: 1.5;
+    color: var(--ink-muted);
+    letter-spacing: -0.01em;
   }
-  .regime-detail strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
+  .axis-note b { color: var(--ink); font-weight: 700; }
 
-  /* Upcoming Events */
-  .events {
+  /* ---------- 국면 상세 ---------- */
+  .rg-card { border-top: 3px solid var(--rg, var(--hot)); }
+  .rg-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rg-name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .rg-now, .rg-watch {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .rg-now { background: var(--hot); color: #fff; }
+  .rg-watch { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); }
+  .rg-formula {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 9px;
+  }
+  .rg-formula span.lbl {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .rg-formula span.x { color: var(--ink-muted); font-size: 12px; }
+  .rg-sec { margin-top: 15px; }
+  .rg-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .rg-label .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--rg, var(--hot));
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .rg-def {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .rg-def b { font-weight: 700; }
+  .rg-list {
+    margin: 7px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rg-list li {
+    position: relative;
+    padding-left: 11px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .rg-list li::before {
+    content: "";
+    position: absolute;
+    left: 1px;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rg, var(--hot));
+    opacity: 0.7;
+  }
+  .asset-list {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  @media (min-width: 520px) {
+    .asset-list { grid-template-columns: 1fr 1fr; }
+  }
+  .asset {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: var(--good-soft);
+    border: 1px solid transparent;
+  }
+  .asset b { font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+  .asset span { font-size: 10.5px; line-height: 1.35; color: var(--ink-muted); }
+  .rg-bad {
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--bad-soft);
+  }
+  .rg-bad span {
+    display: inline-block;
+    margin-right: 6px;
+    font-weight: 800;
+    color: var(--bad);
+    font-size: 10.5px;
+  }
+
+  /* ---------- 경기 순환 4단계 ---------- */
+  .cycle-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 560px) { .cycle-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 980px) { .cycle-track { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stage {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    padding: 11px 12px 12px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--st, var(--ink-muted));
+    border-radius: 12px;
+    background: var(--surface-2);
+    min-width: 0;
   }
+  .stage.now {
+    background: var(--hot-soft);
+    border-color: var(--hot);
+    border-top-color: var(--hot);
+    box-shadow: 0 0 0 1px var(--hot) inset;
+  }
+  .stage-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stage-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--st, var(--ink));
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .stage-en {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+  }
+  .stage-now {
+    margin-left: auto;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--hot);
+    color: #fff;
+  }
+  .stage-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: -2px;
+  }
+  .stage-rows { display: flex; flex-direction: column; gap: 4px; }
+  .stage-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 6px;
+    align-items: baseline;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .stage-row span {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    letter-spacing: -0.02em;
+  }
+  .stage-row b { font-weight: 600; letter-spacing: -0.01em; }
+  .stage-sig {
+    margin-top: 2px;
+    padding-top: 7px;
+    border-top: 1px dashed var(--line);
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  /* 현재 위치 판정 */
+  .now-panel {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .now-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: linear-gradient(90deg, var(--hot-soft), transparent 78%);
+    border-bottom: 1px solid var(--line);
+  }
+  .now-chip {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--hot);
+    color: #fff;
+  }
+  .now-head b { font-size: 14.5px; letter-spacing: -0.02em; }
+  .now-en { font-family: var(--mono); font-size: 10.5px; color: var(--ink-muted); }
+  .now-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px 14px 0;
+  }
+  .now-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .now-tag i {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+  .now-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 12px 14px 14px;
+  }
+  @media (min-width: 780px) {
+    .now-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  }
+  .ev-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ev-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .ev-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+  .ev-title.good { color: var(--good); }
+  .ev-title.hot { color: var(--hot); }
+  .ev-title.warn { color: var(--warn); }
+  .ev-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ev-group li {
+    position: relative;
+    padding-left: 10px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .ev-group li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--ink-muted);
+  }
+  .ev-group b {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+  .now-why, .now-next {
+    padding: 0 14px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .now-why b, .now-next b {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .now-why p { margin: 0; }
+  .now-next { border-top: 1px dashed var(--line); padding-top: 12px; }
+  .now-next p { margin: 0; color: var(--ink); }
+
+  /* Upcoming Events */
+  .events {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 720px) { .events { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ev {
     display: flex;
     justify-content: space-between;
@@ -253,9 +640,10 @@
     padding: 10px 12px;
     border-radius: 10px;
     background: var(--surface-2);
+    min-width: 0;
   }
-  .ev-name { font-weight: 700; font-size: 13.5px; }
-  .ev-note { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .ev-name { font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em; }
+  .ev-note { font-size: 12px; color: var(--ink-muted); margin-top: 2px; line-height: 1.4; }
   .ev-time {
     font-family: var(--mono);
     font-size: 12px;
@@ -398,77 +786,95 @@
       <h1>거시·매크로 국면 대시보드</h1>
     </div>
     <div class="meta">
-      <span>기준 2026-12-09 13:41 KST·수집</span>
-      <span class="pill"><span class="dot"></span>과열·리플레이션 (스태그 경계)</span>
+      <span>기준 2026-12-09 15:35 KST·수집</span>
+      <span class="pill"><span class="dot"></span>리플레이션 · 확장 후반</span>
     </div>
   </header>
 
   <section class="main-grid">
     <div class="card">
       <div class="card-head">
-        <h2 class="card-title">3×3 매크로 국면 표</h2>
-        <span class="card-sub">칸을 눌러 설명 보기</span>
+        <h2 class="card-title">매크로 국면 표 (2×2)</h2>
+        <span class="card-sub">칸을 누르면 오른쪽/아래에 상세</span>
       </div>
-      <div class="matrix-cols">
-        <div class="col-lbl">성장 강함</div>
-        <div class="col-lbl">성장 둔화</div>
-        <div class="col-lbl">경기 침체</div>
+      <div class="m2-wrap">
+        <div class="m2-corner"></div>
+        <div class="m2-colhead">성장 둔화 ↓</div>
+        <div class="m2-colhead">성장 상승 ↑</div>
+
+        <div class="m2-rowhead">물가<br>상승 ↑</div>
+        <button class="m2-cell q-stag" type="button" data-id="stag" aria-pressed="false"></button>
+        <button class="m2-cell q-refl" type="button" data-id="refl" aria-pressed="false"></button>
+
+        <div class="m2-rowhead">물가<br>안정·하락 ↓</div>
+        <button class="m2-cell q-defl" type="button" data-id="defl" aria-pressed="false"></button>
+        <button class="m2-cell q-gold" type="button" data-id="gold" aria-pressed="false"></button>
       </div>
-      <div class="matrix-wrap">
-        <div class="y-axis">물가 (상승 ↑ · 안정 · 하락 ↓)</div>
-        <div class="matrix-grid" id="matrixGrid"></div>
+      <div class="axis-note">
+        <b>가로축 = 성장 방향</b>(왼쪽 둔화 ↓ / 오른쪽 상승 ↑) · <b>세로축 = 물가 방향</b>(위 상승 ↑ / 아래 안정·하락 ↓).
+        두 축이 만나는 칸이 지금의 국면입니다.
       </div>
-      <div class="regime-detail" id="regimeDetail"></div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <h2 class="card-title">이번 주·연말 핵심 일정 (KST)</h2>
-        <span class="card-sub">이벤트 밀집 구간</span>
+    <div class="card rg-card" id="regimeCard"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">경기 순환 4단계</h2>
+      <span class="card-sub">회복기 → 확장기 → 둔화기 → 침체기</span>
+    </div>
+    <div class="cycle-track" id="cycleTrack"></div>
+    <div class="now-panel" id="nowPanel"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">이번 주·연말 핵심 일정 (KST)</h2>
+      <span class="card-sub">이벤트 밀집 구간</span>
+    </div>
+    <div class="events">
+      <div class="ev">
+        <div>
+          <div class="ev-name">FOMC 금리 결정 · 점도표</div>
+          <div class="ev-note">현재 목표금리 3.75~4.00%, 성명 발표</div>
+        </div>
+        <div class="ev-time">12/10 04:00</div>
       </div>
-      <div class="events">
-        <div class="ev">
-          <div>
-            <div class="ev-name">FOMC 금리 결정 · 점도표</div>
-            <div class="ev-note">현재 목표금리 3.75~4.00%, 성명 발표</div>
-          </div>
-          <div class="ev-time">12/10 04:00</div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">11월 CPI 발표</div>
+          <div class="ev-note">이번 달부터 YoY 정상 산출 예정</div>
         </div>
-        <div class="ev">
-          <div>
-            <div class="ev-name">11월 CPI 발표</div>
-            <div class="ev-note">이번 달부터 YoY 정상 산출 예정</div>
-          </div>
-          <div class="ev-time">12/10 22:30</div>
+        <div class="ev-time">12/10 22:30</div>
+      </div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">11월 PPI 발표</div>
+          <div class="ev-note">10월 +6.5% YoY 이후 추세 확인</div>
         </div>
-        <div class="ev">
-          <div>
-            <div class="ev-name">11월 PPI 발표</div>
-            <div class="ev-note">10월 +6.5% YoY 이후 추세 확인</div>
-          </div>
-          <div class="ev-time">12/15</div>
+        <div class="ev-time">12/15</div>
+      </div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">미시간대 소비자심리 최종치</div>
+          <div class="ev-note">12월 예비 55.7 / 1년 기대 3.5%</div>
         </div>
-        <div class="ev">
-          <div>
-            <div class="ev-name">미시간대 소비자심리 최종치</div>
-            <div class="ev-note">12월 예비 55.7 / 1년 기대 3.5%</div>
-          </div>
-          <div class="ev-time">12/18</div>
+        <div class="ev-time">12/18</div>
+      </div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">11월 PCE 물가</div>
+          <div class="ev-note">연준 선호 물가지표 (10월 +3.8% YoY)</div>
         </div>
-        <div class="ev">
-          <div>
-            <div class="ev-name">11월 PCE 물가</div>
-            <div class="ev-note">연준 선호 물가지표 (10월 +3.8% YoY)</div>
-          </div>
-          <div class="ev-time">12/23</div>
+        <div class="ev-time">12/23</div>
+      </div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">미 증시 조기폐장 · 휴장</div>
+          <div class="ev-note">12/24 조기폐장(KST 12/25 03:00) · 12/25 휴장</div>
         </div>
-        <div class="ev">
-          <div>
-            <div class="ev-name">미 증시 조기폐장 · 휴장</div>
-            <div class="ev-note">12/24 조기폐장(KST 12/25 03:00) · 12/25 휴장</div>
-          </div>
-          <div class="ev-time">12/24~25</div>
-        </div>
+        <div class="ev-time">12/24~25</div>
       </div>
     </div>
   </section>
@@ -487,9 +893,9 @@
 
   <div class="footnote">
     • <strong>10월 CPI YoY 공백 안내:</strong> 2025년 10월 미국 정부 셧다운으로 조사 지수가 비어 있어 BLS가 10월 YoY를 발표하지 않았습니다(직전 9월 YoY +3.74%, 근원 +2.56%). 11월분(12/10)부터 정상 산출됩니다.<br>
-    • <strong>해석 구분:</strong> 3×3 국면 진단은 위 실측 지표(GDP +4.3%, 물가 재상승, 11월 비농업 -6k, 금리 5%대·HY 스프레드 3.55%p) 위에 얹은 해석입니다.<br>
+    • <strong>해석 구분:</strong> 2×2 국면 진단과 경기 순환 단계는 위 실측 지표(GDP, 물가, 고용, 금리·신용) 위에 얹은 해석입니다. 숫자는 지표 카드가 정본이고, 판정 문장은 그 숫자를 인용합니다.<br>
     • <strong>새 지표 읽는 법:</strong> 10Y 명목 = 실질금리(TIPS) + 기대인플레(BEI). 실질금리가 오르면 긴축 부담, BEI가 오르면 물가 기대 상승입니다. ISM은 50 위면 확장·아래면 위축(제조업은 47.5가 경기 전체 기준선). 주간 청구건수는 4주평균으로 추세를 봅니다.<br>
-    • <strong>국면 판정과의 관계:</strong> 국면 표의 성장 칸은 GDP·고용이, 물가 칸은 CPI·PPI·PCE가 정합니다. 새로 넣은 실질금리·BEI·ISM·청구건수·달러·NFIB는 그 판단을 뒷받침하는 보조 지표이고, 3×3 판정 로직 자체는 바꾸지 않았습니다.
+    • <strong>국면 판정과의 관계:</strong> 가로축(성장)은 GDP·고용·ISM이, 세로축(물가)은 CPI·PPI·PCE·BEI가 정합니다. 실질금리·청구건수·달러·NFIB는 그 판단을 뒷받침하는 보조 지표입니다.
   </div>
 
   <div class="notice">
@@ -500,48 +906,9 @@
 </div>
 
 <script>
-  const REGIMES = [
-    {
-      id: "reflation", tag: "현재 위치", name: "과열 · 리플레이션", cls: "current",
-      desc: "성장 강함 × 물가 상승. 실질 GDP(Q3 +4.3%)는 탄탄하지만 CPI·PPI(+6.5%)·PCE(+3.8%)가 모두 오름세라 금리 인하 여력이 좁아진 구간입니다."
-    },
-    {
-      id: "stagflation", tag: "경계 구간", name: "스태그플레이션", cls: "watch",
-      desc: "성장 둔화 × 물가 상승. 11월 비농업 고용(-6,000명)과 9·10월 하향 수정이 이어지면 현재 위치에서 이 칸으로 넘어갈 수 있습니다."
-    },
-    {
-      id: "slumpflation", tag: "침체+물가", name: "고물가 침체", cls: "",
-      desc: "경기 침체 × 물가 상승. 공급 충격 등으로 경기는 꺾이는데 물가는 잡히지 않는 가장 까다로운 국면입니다."
-    },
-    {
-      id: "goldilocks", tag: "이상적", name: "골디락스", cls: "",
-      desc: "성장 강함 × 물가 안정. 성장은 견조하고 인플레는 목표치 부근에서 안정돼 위험자산에 가장 우호적인 구간입니다."
-    },
-    {
-      id: "softlanding", tag: "중립", name: "연착륙 · 균형", cls: "",
-      desc: "성장 둔화 × 물가 안정. 경기 열기가 서서히 식으며 물가도 안정되는 완만한 전환 구간입니다."
-    },
-    {
-      id: "recession", tag: "침체", name: "일반 경기침체", cls: "",
-      desc: "경기 침체 × 물가 안정. 수요 둔화로 기업 실적 압력이 커지고 중앙은행의 완화 전환이 논의되는 구간입니다."
-    },
-    {
-      id: "boom_disinf", tag: "생산성 호황", name: "디스인플레 호황", cls: "",
-      desc: "성장 강함 × 물가 하락. 생산성 개선이나 공급 확대로 성장은 빠른데 물가는 내려가는 구간입니다."
-    },
-    {
-      id: "cooling_disinf", tag: "완화 기대", name: "둔화 · 디스인플레", cls: "",
-      desc: "성장 둔화 × 물가 하락. 물가가 빠르게 꺾여 금리 인하와 채권 강세 기대가 커지는 구간입니다."
-    },
-    {
-      id: "deflation", tag: "위축", name: "디플레이션 침체", cls: "",
-      desc: "경기 침체 × 물가 하락. 수요 급랭과 함께 위험 회피, 안전자산(국채·현금) 선호가 강해지는 구간입니다."
-    }
-  ];
-
   /* AUTO-DATA-START */
 const LIVE = {
-  "as_of": "2026-12-09 13:41",
+  "as_of": "2026-12-09 15:35",
   "real10": {
     "date": "2026-12-08",
     "value": 2.88,
@@ -599,35 +966,51 @@ const LIVE = {
   },
   "dxy": {
     "date": "2026-12-09",
-    "value": 104.739,
-    "chg": -0.0
+    "value": 104.781,
+    "chg": 0.04
   },
   "usdkrw": {
     "date": "2026-12-09",
-    "value": 1318.95,
-    "chg": 0.55
+    "value": 1320.14,
+    "chg": 0.64
   }
 };
 /* AUTO-DATA-END */
 
+  /* 매일 갱신하는 핵심 수치 — 여기 한 곳만 고치면 지표 카드와 국면 판단 문장에 함께 반영됩니다. */
+  const KEYS = {
+    gdp: "+4.3%", gdpPrev: "+2.2%", gdpQ: "Q3 2차 추정",
+    nfp: "-6,000명", nfpAvg: "+67k",
+    cpiMom: "+0.4%", cpiCore: "+0.3%", cpiSep: "+3.74%",
+    ppiYoy: "+6.5%", ppiMom: "+0.3%", ppiCore: "+4.9%",
+    pceYoy: "+3.8%", pceCore: "+3.3%", pceMom: "+0.3%",
+    unemp: "4.0%", wage: "+3.0%",
+    policy: "3.75~4.00%",
+    y2: "4.83%", y10: "5.01%", y30: "5.38%", y3m: "4.37%",
+    curve: "+18bp", curve3m: "+64bp",
+    hy: "3.55%p", ig: "0.94%p", bbb: "1.18%p",
+    mich: "55.7", michPrev: "51.5", inflExp: "3.5%",
+    vix: "21.83", fg: "30.69"
+  };
+
   const INDICATORS_BASE = [
-    { cat: "inflation", label: "물가 · 10월", name: "CPI (MoM / 근원)", val: "+0.4% / +0.3%", sub: "10월 YoY 미발표 (9월 +3.74%)" },
-    { cat: "inflation", label: "물가 · 10월", name: "PPI 최종수요 YoY", val: "+6.5%", cls: "up", sub: "MoM +0.3% · 근원 +4.9% YoY" },
-    { cat: "inflation", label: "물가 · 10월", name: "PCE 물가 YoY", val: "+3.8%", cls: "up", sub: "근원 +3.3% YoY · MoM +0.3%" },
-    { cat: "inflation", label: "심리 · 12월 예비", name: "미시간대 소비자심리", val: "55.7", sub: "전월 51.5 · 1년 기대인플레 3.5%" },
+    { cat: "inflation", label: "물가 · 10월", name: "CPI (MoM / 근원)", val: KEYS.cpiMom + " / " + KEYS.cpiCore, sub: "10월 YoY 미발표 (9월 " + KEYS.cpiSep + ")" },
+    { cat: "inflation", label: "물가 · 10월", name: "PPI 최종수요 YoY", val: KEYS.ppiYoy, cls: "up", sub: "MoM " + KEYS.ppiMom + " · 근원 " + KEYS.ppiCore + " YoY" },
+    { cat: "inflation", label: "물가 · 10월", name: "PCE 물가 YoY", val: KEYS.pceYoy, cls: "up", sub: "근원 " + KEYS.pceCore + " YoY · MoM " + KEYS.pceMom },
+    { cat: "inflation", label: "심리 · 12월 예비", name: "미시간대 소비자심리", val: KEYS.mich, sub: "전월 " + KEYS.michPrev + " · 1년 기대인플레 " + KEYS.inflExp },
 
-    { cat: "growth", label: "성장 · Q3 2차", name: "미국 실질 GDP", val: "+4.3%", cls: "down", sub: "Q2 +2.2% (11/25 BEA)" },
-    { cat: "growth", label: "고용 · 11월", name: "비농업 고용 (NFP)", val: "-6,000명", cls: "fear", sub: "12개월 평균 +67k · 9·10월 하향" },
-    { cat: "growth", label: "고용 · 11월", name: "미국 실업률", val: "4.0%", sub: "전년 4.5% · 시간당임금 +3.0% YoY" },
-    { cat: "rates", label: "정책금리", name: "연방기금 목표금리", val: "3.75~4.00%", sub: "12/8~9 FOMC 대기" },
+    { cat: "growth", label: "성장 · Q3 2차", name: "미국 실질 GDP", val: KEYS.gdp, cls: "down", sub: KEYS.gdpQ + " · Q2 " + KEYS.gdpPrev + " (11/25 BEA)" },
+    { cat: "growth", label: "고용 · 11월", name: "비농업 고용 (NFP)", val: KEYS.nfp, cls: "fear", sub: "12개월 평균 " + KEYS.nfpAvg + " · 9·10월 하향" },
+    { cat: "growth", label: "고용 · 11월", name: "미국 실업률", val: KEYS.unemp, sub: "전년 4.5% · 시간당임금 " + KEYS.wage + " YoY" },
+    { cat: "rates", label: "정책금리", name: "연방기금 목표금리", val: KEYS.policy, sub: "12/8~9 FOMC 대기" },
 
-    { cat: "rates", label: "국채 · 12/08", name: "미 국채 2년물 (2Y)", val: "4.83%", sub: "미 재무부 일별 종가 (전일 4.79%)" },
-    { cat: "rates", label: "국채 · 12/08", name: "미 국채 10년물 (10Y)", val: "5.01%", cls: "up", sub: "30Y 5.38% · 3M 4.37%" },
-    { cat: "rates", label: "커브 · 12/08", name: "장단기 금리차 (10Y-2Y)", val: "+18bp", sub: "10Y-3M +64bp (전일 +22bp)" },
-    { cat: "rates", label: "신용 · 12/04 직전치", name: "하이일드 스프레드 (HY)", val: "3.55%p", sub: "IG 0.94%p · BBB 1.18%p (타이트)" },
+    { cat: "rates", label: "국채 · 12/08", name: "미 국채 2년물 (2Y)", val: KEYS.y2, sub: "미 재무부 일별 종가 (전일 4.79%)" },
+    { cat: "rates", label: "국채 · 12/08", name: "미 국채 10년물 (10Y)", val: KEYS.y10, cls: "up", sub: "30Y " + KEYS.y30 + " · 3M " + KEYS.y3m },
+    { cat: "rates", label: "커브 · 12/08", name: "장단기 금리차 (10Y-2Y)", val: KEYS.curve, sub: "10Y-3M " + KEYS.curve3m + " (전일 +22bp)" },
+    { cat: "rates", label: "신용 · 12/04 직전치", name: "하이일드 스프레드 (HY)", val: KEYS.hy, sub: "IG " + KEYS.ig + " · BBB " + KEYS.bbb + " (타이트)" },
 
-    { cat: "market", label: "변동성 · 12/08", name: "VIX 지수", val: "21.83", cls: "down", sub: "전일비 -6.15% (전일 23.26)" },
-    { cat: "market", label: "심리 · 12/08", name: "CNN 공포탐욕지수", val: "30.69", cls: "fear", sub: "공포 구간 (전일 31.97 · 전월 24.35)" },
+    { cat: "market", label: "변동성 · 12/08", name: "VIX 지수", val: KEYS.vix, cls: "down", sub: "전일비 -6.15% (전일 23.26)" },
+    { cat: "market", label: "심리 · 12/08", name: "CNN 공포탐욕지수", val: KEYS.fg, cls: "fear", sub: "공포 구간 (전일 31.97 · 전월 24.35)" },
     { cat: "market", label: "지수 · 12/08", name: "나스닥100 선물 (NQ=F)", val: "26,685.25", cls: "down", sub: "전일비 +0.73%" },
     { cat: "market", label: "지수 · 12/08", name: "S&P 500", val: "7,257.08", cls: "down", sub: "전일비 +0.48% (전일 7,222.54)" },
 
@@ -637,9 +1020,114 @@ const LIVE = {
     { cat: "market", label: "농산물 · 12/08", name: "소맥(밀) 선물", val: "580.75¢", sub: "전일비 +5.07%" }
   ];
 
+  /* ---------- 2×2 국면 ---------- */
+  const REGIMES = [
+    {
+      id: "refl", name: "리플레이션", en: "Reflation", q: "hot", current: true,
+      growth: "상승 ↑", infl: "상승 ↑",
+      one: "성장과 물가가 함께 올라 명목 성장·원자재가 강하고 장기채가 약한 구간",
+      def: "<b>성장 상승 ↑ × 물가 상승 ↑.</b> 경기 부양과 수요 회복으로 성장이 살아나면서 물가도 함께 오르는 조합입니다. 디플레·침체에서 빠져나오는 초입부터 과열 국면까지 폭이 넓고, 지금처럼 확장 후반에 물가가 다시 뜨는 ‘과열형 리플레이션’은 물가가 통화정책을 묶는 단계입니다.",
+      feat: [
+        "명목 성장률과 기업 매출이 함께 늘어 실적은 좋지만, 원자재·임금 비용도 같이 올라 마진은 업종별로 갈립니다.",
+        "원자재·에너지·산업금속 수요가 강해 상품 가격이 오르고, 임금 상승이 서비스 물가로 번집니다.",
+        "물가 기대를 반영해 장기금리가 오르고 커브는 스티프닝(장단기 금리차 확대)되는 경향이 있습니다.",
+        "중앙은행이 긴축으로 선회합니다 — 금리 인상·양적 긴축이 주식 밸류에이션을 누릅니다."
+      ],
+      good: [
+        ["원자재·에너지", "수요 회복 + 인플레 헤지"],
+        ["은행·금융", "금리 상승 수혜, 예대마진 확대"],
+        ["가치주·배당주", "먼 현금흐름 할인 부담이 작음"],
+        ["물가연동채(TIPS)·금", "실질금리·물가 방어"]
+      ],
+      bad: "장기 국채(금리 상승 시 가격 하락) · 고밸류 성장주(할인율 상승) · 현금(실질가치 잠식)"
+    },
+    {
+      id: "stag", name: "스태그플레이션", en: "Stagflation", q: "warn", watch: true,
+      growth: "둔화 ↓", infl: "상승 ↑",
+      one: "성장은 꺾이는데 물가는 계속 올라 주식·채권이 함께 약해지기 쉬운 구간",
+      def: "<b>성장 둔화 ↓ × 물가 상승 ↑.</b> 성장은 꺾이는데 물가는 계속 오르는 조합입니다. 에너지·원자재·공급망 같은 공급 충격이나 임금-물가 되먹임이 원인이고, 정책으로 풀기 가장 어려운 국면입니다.",
+      feat: [
+        "비용 인상이 기업 마진을 압박하고 실질소득이 줄어 소비가 둔화됩니다.",
+        "고용 지표가 식으면서 실업과 물가가 동시에 높은 상태가 이어집니다.",
+        "중앙은행은 물가를 잡으려 긴축하면 침체가 깊어지는 딜레마에 놓입니다.",
+        "주식과 채권이 함께 약해지는, 자산 배분이 가장 어려운 구간입니다."
+      ],
+      good: [
+        ["원자재·에너지", "공급 충격의 직접 수혜"],
+        ["농산물", "식량 물가 상승 국면"],
+        ["금", "실질금리 하락·불확실성 헤지"],
+        ["물가연동채·달러", "물가 방어와 안전자산"]
+      ],
+      bad: "주식 전반(특히 경기소비재·고밸류 성장주) · 장기 국채 · 하이일드"
+    },
+    {
+      id: "defl", name: "디플레이션", en: "Deflation", q: "cool",
+      growth: "둔화/하락 ↓", infl: "안정/하락 ↓",
+      one: "수요가 무너져 성장과 물가가 함께 내려가고 안전자산만 강해지는 구간",
+      def: "<b>성장 둔화/하락 ↓ × 물가 안정/하락 ↓.</b> 수요가 무너지며 성장과 물가가 함께 내려가는 조합입니다. 자산 버블 붕괴, 신용 경색, 과잉 부채가 방아쇠가 되고, 물가 하락이 빚의 실질 부담을 키워 침체를 길게 만듭니다.",
+      feat: [
+        "매출·이익 감소와 재고 조정이 이어지고, 기업 구조조정과 실업이 늘어납니다.",
+        "물가가 내려가면 빚의 실질가치가 커져 부채 부담이 오히려 확대됩니다.",
+        "중앙은행은 금리 인하·양적 완화로 전환하고, 정책 금리는 다시 낮은 수준으로 향합니다.",
+        "위험 회피가 극대화되어 안전자산 선호와 현금 확보 경향이 강해집니다."
+      ],
+      good: [
+        ["장기 국채", "금리 하락의 최대 수혜"],
+        ["현금·MMF", "가격이 오르는 유일한 자산"],
+        ["금", "안전자산·실질금리 하락 수혜"],
+        ["방어주", "필수소비재·헬스케어·유틸리티"]
+      ],
+      bad: "원자재 · 하이일드·신용채 · 경기소비재 · 은행주"
+    },
+    {
+      id: "gold", name: "골디락스", en: "Goldilocks", q: "good",
+      growth: "상승 ↑", infl: "안정/하락 ↓",
+      one: "성장은 뜨거운데 물가는 안정돼 위험자산에 가장 우호적인 구간",
+      def: "<b>성장 상승 ↑ × 물가 안정/하락 ↓.</b> 성장은 추세 이상으로 확장되는데 물가는 목표(2%) 부근에서 안정되거나 내려가는, 가장 이상적인 조합입니다. 수요가 견조해도 생산성·공급이 따라와 물가 압력이 약한 상태입니다.",
+      feat: [
+        "실질소득이 개선되고 소비가 확대되며 기업 이익이 꾸준히 늘어납니다.",
+        "물가 압력이 약해 금리 부담이 낮고, 밸류에이션과 이익이 함께 개선됩니다.",
+        "고용은 견조하지만 임금발 물가 상승 압력은 제한적입니다.",
+        "중앙은행은 완만한 정상화만 하면 되고, 정책 불확실성이 가장 낮습니다."
+      ],
+      good: [
+        ["주식(성장주·중소형주)", "이익 성장 + 낮은 할인율"],
+        ["기술·소비재", "수요 확대의 중심"],
+        ["회사채·하이일드", "신용 스프레드 축소"],
+        ["산업금속·부동산(REITs)", "실물 수요 회복"]
+      ],
+      bad: "금·달러(위험선호로 약세) · 변동성 헤지 자산"
+    }
+  ];
+
+  /* ---------- 경기 순환 4단계 ---------- */
+  const CYCLE = [
+    {
+      no: 1, en: "Early Cycle", name: "회복기", color: "var(--cool)",
+      rows: [["성장", "바닥 통과 후 반등"], ["물가", "낮음·안정"], ["금리", "낮음·완화적"], ["유리 자산", "주식·하이일드"]],
+      sig: "실업수당 청구 감소, PMI 50 상향 돌파, 신용 스프레드 축소"
+    },
+    {
+      no: 2, en: "Mid Cycle", name: "확장기", color: "var(--good)",
+      rows: [["성장", "추세 이상 확장"], ["물가", "완만한 상승"], ["금리", "완만한 인상"], ["유리 자산", "주식·회사채"]],
+      sig: "고용·소비 견조, 이익 성장 지속, 스프레드 안정"
+    },
+    {
+      no: 3, en: "Late Cycle", name: "둔화기", color: "var(--hot)", now: true,
+      rows: [["성장", "둔화 신호 시작"], ["물가", "정점·고착"], ["금리", "고점·긴축"], ["유리 자산", "원자재·현금"]],
+      sig: "물가·임금 압력 정점, 긴축 장기화, 스프레드 확대 시작"
+    },
+    {
+      no: 4, en: "Recession", name: "침체기", color: "var(--bad)",
+      rows: [["성장", "마이너스 전환"], ["물가", "하락"], ["금리", "인하 전환"], ["유리 자산", "국채·방어주"]],
+      sig: "고용 감소, PMI 50 하회, 신용 경색"
+    }
+  ];
+
   const NO = "미확인";
   const nfmt = (v, d = 2) => (v === null || v === undefined) ? NO
     : Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const kfmt = (v) => (v === null || v === undefined) ? NO : Number(v).toLocaleString("en-US");
   const chgTxt = (v, d = 2, unit = "%p") => {
     if (v === null || v === undefined) return "";
     if (Math.abs(v) < 0.005) return "보합";
@@ -739,25 +1227,154 @@ const LIVE = {
 
   const INDICATORS = INDICATORS_BASE.concat(buildExtra(LIVE));
 
-  let selectedId = "reflation";
+  let selectedId = "refl";
   let activeCat = "all";
 
   function renderMatrix() {
-    const grid = document.getElementById("matrixGrid");
-    grid.innerHTML = "";
-    REGIMES.forEach((r) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cell " + r.cls + (r.id === selectedId ? " selected" : "");
-      btn.innerHTML = `<span class="tag">${r.tag}</span><span class="name">${r.name}</span>`;
-      btn.addEventListener("click", () => {
-        selectedId = r.id;
-        renderMatrix();
-      });
-      grid.appendChild(btn);
+    document.querySelectorAll(".m2-cell").forEach((btn) => {
+      const r = REGIMES.find((x) => x.id === btn.dataset.id);
+      if (!r) return;
+      btn.classList.toggle("current", !!r.current);
+      btn.classList.toggle("watch", !!r.watch);
+      btn.classList.toggle("sel", r.id === selectedId);
+      btn.setAttribute("aria-pressed", r.id === selectedId ? "true" : "false");
+      btn.innerHTML =
+        (r.current ? '<span class="m2-badge">현재 위치</span>'
+          : (r.watch ? '<span class="m2-badge alt">전환 경계</span>' : "")) +
+        '<span class="m2-name">' + r.name + "</span>" +
+        '<span class="m2-formula">성장 ' + r.growth + " × 물가 " + r.infl + "</span>" +
+        '<span class="m2-oneline">' + r.one + "</span>";
     });
-    const cur = REGIMES.find((r) => r.id === selectedId) || REGIMES[0];
-    document.getElementById("regimeDetail").innerHTML = `<strong>${cur.name} (${cur.tag})</strong>${cur.desc}`;
+    renderRegime(selectedId);
+  }
+
+  function renderRegime(id) {
+    const r = REGIMES.find((x) => x.id === id) || REGIMES[0];
+    const card = document.getElementById("regimeCard");
+    card.style.setProperty("--rg", "var(--" + r.q + ")");
+    card.innerHTML =
+      '<div class="card-head">' +
+        '<h2 class="card-title">국면 상세</h2>' +
+        '<span class="card-sub">' + r.en + "</span>" +
+      "</div>" +
+      '<div class="rg-title-row">' +
+        '<h3 class="rg-name">' + r.name + "</h3>" +
+        (r.current ? '<span class="rg-now">현재 위치</span>' : "") +
+        (r.watch ? '<span class="rg-watch">전환 경계</span>' : "") +
+      "</div>" +
+      '<div class="rg-formula">' +
+        '<span class="lbl">성장 ' + r.growth + "</span>" +
+        '<span class="x">×</span>' +
+        '<span class="lbl">물가 ' + r.infl + "</span>" +
+      "</div>" +
+      '<div class="rg-sec">' +
+        '<div class="rg-label"><span class="num">1</span>정의 — 성장 · 물가 조합</div>' +
+        '<p class="rg-def">' + r.def + "</p>" +
+      "</div>" +
+      '<div class="rg-sec">' +
+        '<div class="rg-label"><span class="num">2</span>주요 경제 특징</div>' +
+        '<ul class="rg-list">' + r.feat.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+      "</div>" +
+      '<div class="rg-sec">' +
+        '<div class="rg-label"><span class="num">3</span>유리한 자산군</div>' +
+        '<div class="asset-list">' + r.good.map(([a, w]) => '<div class="asset"><b>' + a + "</b><span>" + w + "</span></div>").join("") + "</div>" +
+        '<div class="rg-bad"><span>불리</span>' + r.bad + "</div>" +
+      "</div>";
+  }
+
+  function renderCycle() {
+    const track = document.getElementById("cycleTrack");
+    track.innerHTML = CYCLE.map((s) =>
+      '<div class="stage' + (s.now ? " now" : "") + '" style="--st:' + s.color + '">' +
+        '<div class="stage-top">' +
+          '<span class="stage-no">' + s.no + "</span>" +
+          '<span class="stage-en">' + s.en + "</span>" +
+          (s.now ? '<span class="stage-now">지금 여기</span>' : "") +
+        "</div>" +
+        '<div class="stage-name">' + s.name + "</div>" +
+        '<div class="stage-rows">' + s.rows.map(([k, v]) =>
+          '<div class="stage-row"><span>' + k + "</span><b>" + v + "</b></div>").join("") + "</div>" +
+        '<div class="stage-sig">' + s.sig + "</div>" +
+      "</div>"
+    ).join("");
+
+    const L = LIVE || {};
+    const ism = L.ism_mfg || {}, svc = L.ism_svc || {}, cl = L.claims || {};
+    const nf = L.nfib || {}, re = L.real10 || {}, nm = L.nominal10 || {}, bei = L.bei || {};
+    const k = KEYS;
+
+    const head =
+      '<div class="now-head">' +
+        '<span class="now-chip">지금</span>' +
+        "<b>확장 후반 ~ 둔화 초입</b>" +
+        '<span class="now-en">Late Cycle · 과열 리플레이션 구간</span>' +
+      "</div>";
+
+    const tags =
+      '<div class="now-tags">' +
+        '<span class="now-tag"><i>성장</i>↑ 확장</span>' +
+        '<span class="now-tag"><i>물가</i>↑ 상승</span>' +
+        '<span class="now-tag"><i>금리</i>긴축 장기화</span>' +
+        '<span class="now-tag"><i>신용</i>타이트(HY ' + k.hy + ")</span>" +
+      "</div>";
+
+    const g1 = [
+      "실질 GDP <b>" + k.gdp + "</b> (" + k.gdpQ + " · Q2 " + k.gdpPrev + ") — 추세(약 2%)를 크게 웃도는 확장",
+      "ISM 제조업 <b>" + nfmt(ism.value, 1) + "</b> (" + (ism.months || "—") + "개월 연속 확장) · 서비스업 <b>"
+        + nfmt(svc.value, 1) + "</b> (" + (svc.months || "—") + "개월 연속 확장)",
+      "주간 신규 실업수당 <b>" + kfmt(cl.value) + "건</b> (전주 " + kfmt(cl.prev) + "건 · 4주평균 "
+        + kfmt(cl.ma4) + "건) — 고용 기반은 아직 탄탄"
+    ];
+    const g2 = [
+      "CPI MoM <b>" + k.cpiMom + "</b>(근원 " + k.cpiCore + ") · PPI <b>" + k.ppiYoy + "</b> YoY · PCE <b>"
+        + k.pceYoy + "</b> YoY — 물가 재상승",
+      "10년물 <b>" + nfmt(nm.value) + "%</b> · 실질 10년 <b>" + nfmt(re.value) + "%</b> · HY 스프레드 <b>"
+        + k.hy + "</b> — 긴축 압력 지속",
+      "시장의 10년 기대인플레(BEI) <b>" + nfmt(bei.value) + "%</b> — 목표 2%를 웃도는 수준"
+    ];
+    const g3 = [
+      "11월 비농업 고용 <b>" + k.nfp + "</b> (9·10월 하향 수정) — 고용 증가의 힘이 꺾이는 첫 신호",
+      "NFIB 소기업 낙관지수 <b>" + nfmt(nf.value, 1) + "</b> (전월 " + nfmt(nf.prev, 1)
+        + ") — 2024-10 이후 최저, 53년 평균 98.0 하회",
+      "미시간대 소비자심리 <b>" + k.mich + "</b> (전월 " + k.michPrev + "에서 반등) — 수준은 낮고 1년 기대인플레 "
+        + k.inflExp + "로 높음"
+    ];
+
+    const grid =
+      '<div class="now-grid">' +
+        '<div class="ev-group">' +
+          '<div class="ev-title good">확장을 계속 가리키는 지표</div>' +
+          "<ul>" + g1.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+        "</div>" +
+        '<div class="ev-group">' +
+          '<div class="ev-title hot">물가 · 금리 부담</div>' +
+          "<ul>" + g2.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+        "</div>" +
+        '<div class="ev-group">' +
+          '<div class="ev-title warn">둔화 조짐</div>' +
+          "<ul>" + g3.map((t) => "<li>" + t + "</li>").join("") + "</ul>" +
+        "</div>" +
+      "</div>";
+
+    const why =
+      '<div class="now-why">' +
+        "<b>왜 이 판정인가</b>" +
+        "<p>성장 축은 GDP·ISM·고용이 모두 확장을 가리켜 <b>2×2에서 ‘성장 ↑ × 물가 ↑’인 리플레이션 칸</b>이고, "
+        + "물가 축은 CPI·PPI·PCE가 다시 오르고 기대인플레도 2%를 웃돌아 골디락스 쪽으로 내려오지 못하고 있습니다. "
+        + "다만 물가를 잡는 긴축이 10년물 " + nfmt(nm.value) + "%·실질 10년 " + nfmt(re.value)
+        + "%까지 금리를 끌어올렸고, 비농업 고용(" + k.nfp + ")과 소기업 심리(NFIB " + nfmt(nf.value, 1)
+        + ")에서 첫 균열이 나오는 만큼 사이클은 확장기(Mid)를 지나 <b>둔화기(Late)로 넘어가는 초입</b>으로 봅니다. "
+        + "확장의 힘은 남아 있지만 물가·금리가 그 힘을 깎는 구간, 즉 ‘과열형 리플레이션 + Late Cycle’입니다.</p>" +
+      "</div>";
+
+    const next =
+      '<div class="now-next">' +
+        "<b>다음 확인 관문</b>" +
+        "<p>가장 가까운 관문은 FOMC와 11월 CPI, 이어서 PPI·PCE입니다(일정 카드는 아래). "
+        + "물가가 꺾이면 골디락스 방향으로, 고용 감소가 2~3개월 이어지고 물가가 고착되면 스태그플레이션 칸으로 이동합니다.</p>" +
+      "</div>";
+
+    document.getElementById("nowPanel").innerHTML = head + tags + grid + why + next;
   }
 
   function renderIndicators() {
@@ -788,6 +1405,16 @@ const LIVE = {
     });
   }
 
+  document.querySelectorAll(".m2-cell").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedId = btn.dataset.id;
+      renderMatrix();
+      if (window.matchMedia("(max-width: 859px)").matches) {
+        document.getElementById("regimeCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
   document.querySelector('.tab[data-cat="all"]').textContent = "전체 " + INDICATORS.length;
   document.getElementById("tabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab");
@@ -798,6 +1425,7 @@ const LIVE = {
   });
 
   renderMatrix();
+  renderCycle();
   renderIndicators();
 </script>
 </body>
