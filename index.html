@@ -278,6 +278,29 @@
     .m2-rowhead { font-size: 9.5px; }
   }
 
+  .flow {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 11.5px;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    letter-spacing: -0.01em;
+  }
+  .flow .flow-title {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .flow b { font-weight: 800; color: var(--ink); }
+  .flow i { font-style: normal; padding: 0 1px; }
+
   /* ---------- 국면 상세 ---------- */
   .rg-card { border-top: 3px solid var(--rg, var(--hot)); }
   .rg-title-row {
@@ -821,6 +844,11 @@
       <div class="axis-note">
         <b>가로축 = 성장 방향</b>(왼쪽 둔화 ↓ / 오른쪽 상승 ↑) · <b>세로축 = 물가 방향</b>(위 상승 ↑ / 아래 안정·하락 ↓).
         두 축이 만나는 칸이 지금의 국면입니다.
+      </div>
+      <div class="flow">
+        <span class="flow-title">국면은 이렇게 옮겨 갑니다</span>
+        <b>리플레이션</b> <i>→ (물가 고착·성장 둔화) →</i> <b>스태그플레이션</b> <i>→ (수요 붕괴) →</i>
+        <b>디플레이션</b> <i>→ (회복) →</i> <b>골디락스</b> <i>→ (수요 과열) →</i> <b>리플레이션</b>
       </div>
     </div>
 
