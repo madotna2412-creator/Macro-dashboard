@@ -230,6 +230,7 @@
     color: var(--ink-muted);
     letter-spacing: -0.02em;
   }
+  .m2-cell .m2-formula span { white-space: nowrap; }
   .m2-cell .m2-oneline {
     font-size: 11px;
     line-height: 1.42;
@@ -1278,7 +1279,7 @@ const LIVE = {
         (r.current ? '<span class="m2-badge">현재 위치</span>'
           : (r.watch ? '<span class="m2-badge alt">전환 경계</span>' : "")) +
         '<span class="m2-name">' + r.name + "</span>" +
-        '<span class="m2-formula">성장 ' + r.growth + " × 물가 " + r.infl + "</span>" +
+        '<span class="m2-formula"><span>성장 ' + r.growth + '</span> <span>× 물가 ' + r.infl + "</span></span>" +
         '<span class="m2-oneline">' + r.one + "</span>";
     });
     renderRegime(selectedId);
