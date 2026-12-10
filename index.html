@@ -818,7 +818,7 @@
       <h1>거시·매크로 국면 대시보드</h1>
     </div>
     <div class="meta">
-      <span>기준 2026-12-10 08:03 KST·수집</span>
+      <span>기준 2026-12-11 08:02 KST·수집</span>
       <span class="pill"><span class="dot"></span>리플레이션 · 확장 후반</span>
     </div>
   </header>
@@ -873,15 +873,8 @@
     <div class="events">
       <div class="ev">
         <div>
-          <div class="ev-name">11월 CPI 발표</div>
-          <div class="ev-note">이번 달부터 YoY 정상 산출 예정</div>
-        </div>
-        <div class="ev-time">12/10 22:30</div>
-      </div>
-      <div class="ev">
-        <div>
           <div class="ev-name">11월 PPI 발표</div>
-          <div class="ev-note">10월 +6.5% YoY 이후 추세 확인</div>
+          <div class="ev-note">10월 +6.5% YoY 이후 추세 확인 · CPI +3.7% 이후 첫 물가 지표</div>
         </div>
         <div class="ev-time">12/15</div>
       </div>
@@ -905,6 +898,13 @@
           <div class="ev-note">12/24 조기폐장(KST 12/25 03:00) · 12/25 휴장 · 01/01 신정 휴장</div>
         </div>
         <div class="ev-time">12/24~01/01</div>
+      </div>
+      <div class="ev">
+        <div>
+          <div class="ev-name">12월 고용보고서 (NFP·실업률)</div>
+          <div class="ev-note">11월 비농업고용 -6,000명 이후 둔화 지속 여부</div>
+        </div>
+        <div class="ev-time">01/08</div>
       </div>
       <div class="ev">
         <div>
@@ -945,35 +945,35 @@
 <script>
   /* AUTO-DATA-START */
 const LIVE = {
-  "as_of": "2026-12-10 08:03",
+  "as_of": "2026-12-11 08:02",
   "real10": {
-    "date": "2026-12-09",
-    "value": 2.81,
-    "prev": 2.88,
-    "m1": 2.78,
-    "m1_date": "2026-11-10",
+    "date": "2026-12-10",
+    "value": 2.8,
+    "prev": 2.81,
+    "m1": 2.86,
+    "m1_date": "2026-11-12",
     "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
     "stale": null
   },
   "bei": {
-    "date": "2026-12-09",
-    "value": 2.11,
-    "prev": 2.13,
-    "m1": 2.2,
-    "m1_date": "2026-11-10",
+    "date": "2026-12-10",
+    "value": 2.13,
+    "prev": 2.11,
+    "m1": 2.24,
+    "m1_date": "2026-11-12",
     "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
     "stale": null
   },
   "nominal10": {
-    "date": "2026-12-09",
-    "value": 4.92
+    "date": "2026-12-10",
+    "value": 4.93
   },
   "claims": {
-    "week": "2026-11-28",
-    "value": 181000,
-    "prev": 191000,
-    "ma4": 194000,
-    "release": "2026-12-03",
+    "week": "2026-12-05",
+    "value": 193000,
+    "prev": 181000,
+    "ma4": 191750,
+    "release": "2026-12-10",
     "src": "DOL ETA 주간 실업수당 보도자료",
     "stale": null
   },
@@ -1002,14 +1002,14 @@ const LIVE = {
     "source": "NFIB Small Business Economic Trends 2026-11 (2024-10 이후 최저, 53년 평균 98.0 하회)"
   },
   "dxy": {
-    "date": "2026-12-09",
-    "value": 104.579,
-    "chg": -0.15
+    "date": "2026-12-10",
+    "value": 105.669,
+    "chg": 0.97
   },
   "usdkrw": {
-    "date": "2026-12-09",
-    "value": 1317.57,
-    "chg": 0.45
+    "date": "2026-12-10",
+    "value": 1328.13,
+    "chg": 0.83
   }
 };
 /* AUTO-DATA-END */
@@ -1018,20 +1018,20 @@ const LIVE = {
   const KEYS = {
     gdp: "+4.3%", gdpPrev: "+2.2%", gdpQ: "Q3 2차 추정",
     nfp: "-6,000명", nfpAvg: "+67k",
-    cpiMom: "+0.4%", cpiCore: "+0.3%", cpiSep: "+3.74%",
+    cpiYoy: "+3.7%", cpiCore: "+2.9%", cpiMom: "-0.1%",
     ppiYoy: "+6.5%", ppiMom: "+0.3%", ppiCore: "+4.9%",
     pceYoy: "+3.8%", pceCore: "+3.3%", pceMom: "+0.3%",
     unemp: "4.0%", wage: "+3.0%",
     policy: "4.00~4.25%",
-    y2: "4.78%", y10: "4.92%", y30: "5.31%", y3m: "4.38%",
-    curve: "+14bp", curve3m: "+54bp",
-    hy: "3.60%p", ig: "0.94%p", bbb: "1.18%p",
+    y2: "4.78%", y10: "4.93%", y30: "5.30%", y3m: "4.36%",
+    curve: "+15bp", curve3m: "+57bp",
+    hy: "3.65%p", ig: "0.94%p", bbb: "1.18%p",
     mich: "55.7", michPrev: "51.5", inflExp: "3.5%",
-    vix: "20.73", fg: "28.83"
+    vix: "26.23", fg: "24.11"
   };
 
   const INDICATORS_BASE = [
-    { cat: "inflation", label: "물가 · 10월", name: "CPI (MoM / 근원)", val: KEYS.cpiMom + " / " + KEYS.cpiCore, sub: "10월 YoY 미발표 (9월 " + KEYS.cpiSep + ")" },
+    { cat: "inflation", label: "물가 · 11월", name: "CPI (YoY / 근원)", val: KEYS.cpiYoy + " / " + KEYS.cpiCore, cls: "up", sub: "MoM " + KEYS.cpiMom + " · 2% 목표 크게 상회" },
     { cat: "inflation", label: "물가 · 10월", name: "PPI 최종수요 YoY", val: KEYS.ppiYoy, cls: "up", sub: "MoM " + KEYS.ppiMom + " · 근원 " + KEYS.ppiCore + " YoY" },
     { cat: "inflation", label: "물가 · 10월", name: "PCE 물가 YoY", val: KEYS.pceYoy, cls: "up", sub: "근원 " + KEYS.pceCore + " YoY · MoM " + KEYS.pceMom },
     { cat: "inflation", label: "심리 · 12월 예비", name: "미시간대 소비자심리", val: KEYS.mich, sub: "전월 " + KEYS.michPrev + " · 1년 기대인플레 " + KEYS.inflExp },
@@ -1041,20 +1041,20 @@ const LIVE = {
     { cat: "growth", label: "고용 · 11월", name: "미국 실업률", val: KEYS.unemp, sub: "전년 4.5% · 시간당임금 " + KEYS.wage + " YoY" },
     { cat: "rates", label: "정책금리 · 12/10", name: "연방기금 목표금리", val: KEYS.policy, cls: "up", sub: "12/10 +25bp 인상 · 내년 2회 추가 시사" },
 
-    { cat: "rates", label: "국채 · 12/09", name: "미 국채 2년물 (2Y)", val: KEYS.y2, sub: "미 재무부 일별 종가 (전일 4.83%)" },
-    { cat: "rates", label: "국채 · 12/09", name: "미 국채 10년물 (10Y)", val: KEYS.y10, cls: "down", sub: "30Y " + KEYS.y30 + " · 3M " + KEYS.y3m },
-    { cat: "rates", label: "커브 · 12/09", name: "장단기 금리차 (10Y-2Y)", val: KEYS.curve, sub: "10Y-3M " + KEYS.curve3m + " (전일 +18bp)" },
-    { cat: "rates", label: "신용 · 12/08", name: "하이일드 스프레드 (HY)", val: KEYS.hy, sub: "IG " + KEYS.ig + " · BBB " + KEYS.bbb + " (12/04)" },
+    { cat: "rates", label: "국채 · 12/10", name: "미 국채 2년물 (2Y)", val: KEYS.y2, sub: "미 재무부 일별 종가 (전일 4.78%)" },
+    { cat: "rates", label: "국채 · 12/10", name: "미 국채 10년물 (10Y)", val: KEYS.y10, sub: "30Y " + KEYS.y30 + " · 3M " + KEYS.y3m },
+    { cat: "rates", label: "커브 · 12/10", name: "장단기 금리차 (10Y-2Y)", val: KEYS.curve, sub: "10Y-3M " + KEYS.curve3m + " (전일 +14bp)" },
+    { cat: "rates", label: "신용 · 12/09", name: "하이일드 스프레드 (HY)", val: KEYS.hy, sub: "IG " + KEYS.ig + " · BBB " + KEYS.bbb + " (12/04)" },
 
-    { cat: "market", label: "변동성 · 12/09", name: "VIX 지수", val: KEYS.vix, cls: "down", sub: "전일비 -5.04% (전일 21.83)" },
-    { cat: "market", label: "심리 · 12/09", name: "CNN 공포탐욕지수", val: KEYS.fg, cls: "fear", sub: "공포 구간 (전일 30.69 · 전월 31.51)" },
-    { cat: "market", label: "지수 · 12/09", name: "나스닥100 선물 (NQ=F)", val: "26,928.00", cls: "down", sub: "전일비 +0.80%" },
-    { cat: "market", label: "지수 · 12/09", name: "S&P 500", val: "7,258.07", cls: "down", sub: "전일비 +0.01% (전일 7,257.08)" },
+    { cat: "market", label: "변동성 · 12/10", name: "VIX 지수", val: KEYS.vix, cls: "up", sub: "전일비 +26.53% (전일 20.73)" },
+    { cat: "market", label: "심리 · 12/10", name: "CNN 공포탐욕지수", val: KEYS.fg, cls: "fear", sub: "극단적 공포 구간 (전일 28.83 · 전주 41.94)" },
+    { cat: "market", label: "지수 · 12/10", name: "나스닥100 선물 (NQ=F)", val: "25,933.75", cls: "fear", sub: "전일비 -3.54% (CPI·AI 자금조달 우려)" },
+    { cat: "market", label: "지수 · 12/10", name: "S&P 500", val: "7,046.57", cls: "fear", sub: "전일비 -2.91% (전일 7,258.07)" },
 
-    { cat: "market", label: "원자재 · 12/09", name: "WTI 원유", val: "$82.35", sub: "전일비 +0.07%" },
-    { cat: "market", label: "원자재 · 12/09", name: "구리 선물 (HG=F)", val: "$5.69/lb", sub: "전일비 +3.42%" },
-    { cat: "market", label: "농산물 · 12/09", name: "옥수수 선물", val: "455.50¢", sub: "전일비 +4.23%" },
-    { cat: "market", label: "농산물 · 12/09", name: "소맥(밀) 선물", val: "566.50¢", sub: "전일비 +2.39%" }
+    { cat: "market", label: "원자재 · 12/10", name: "WTI 원유", val: "$81.37", sub: "전일비 -0.78%" },
+    { cat: "market", label: "원자재 · 12/10", name: "구리 선물 (HG=F)", val: "$5.50/lb", sub: "전일비 -1.33%" },
+    { cat: "market", label: "농산물 · 12/10", name: "옥수수 선물", val: "445.75¢", sub: "전일비 +1.48%" },
+    { cat: "market", label: "농산물 · 12/10", name: "소맥(밀) 선물", val: "566.25¢", sub: "전일비 +4.96%" }
   ];
 
   /* ---------- 2×2 국면 ---------- */
@@ -1363,7 +1363,7 @@ const LIVE = {
         + kfmt(cl.ma4) + "건) — 고용 기반은 아직 탄탄"
     ];
     const g2 = [
-      "CPI MoM <b>" + k.cpiMom + "</b>(근원 " + k.cpiCore + ") · PPI <b>" + k.ppiYoy + "</b> YoY · PCE <b>"
+      "11월 CPI <b>" + k.cpiYoy + "</b> YoY(근원 " + k.cpiCore + ") · PPI <b>" + k.ppiYoy + "</b> YoY · PCE <b>"
         + k.pceYoy + "</b> YoY — 물가 재상승",
       "10년물 <b>" + nfmt(nm.value) + "%</b> · 실질 10년 <b>" + nfmt(re.value) + "%</b> · HY 스프레드 <b>"
         + k.hy + "</b> — 긴축 압력 지속",
@@ -1407,7 +1407,7 @@ const LIVE = {
     const next =
       '<div class="now-next">' +
         "<b>다음 확인 관문</b>" +
-        "<p>가장 가까운 관문은 오늘 밤(12/10 22:30) 11월 CPI, 이어서 PPI·PCE입니다(일정 카드는 아래). "
+        "<p>11월 CPI(" + k.cpiYoy + " YoY)는 여전히 2% 목표를 크게 웃돌았습니다. 다음 관문은 12/15 PPI와 12/23 PCE입니다(일정 카드는 아래). "
         + "물가가 꺾이면 골디락스 방향으로, 고용 감소가 2~3개월 이어지고 물가가 고착되면 스태그플레이션 칸으로 이동합니다.</p>" +
       "</div>";
 
