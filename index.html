@@ -818,7 +818,7 @@
       <h1>거시·매크로 국면 대시보드</h1>
     </div>
     <div class="meta">
-      <span>기준 2026-12-11 08:02 KST·수집</span>
+      <span>기준 2026-12-12 08:03 KST·수집</span>
       <span class="pill"><span class="dot"></span>리플레이션 · 확장 후반</span>
     </div>
   </header>
@@ -945,28 +945,28 @@
 <script>
   /* AUTO-DATA-START */
 const LIVE = {
-  "as_of": "2026-12-11 08:02",
+  "as_of": "2026-12-12 08:03",
   "real10": {
-    "date": "2026-12-10",
-    "value": 2.8,
-    "prev": 2.81,
-    "m1": 2.86,
-    "m1_date": "2026-11-12",
+    "date": "2026-12-11",
+    "value": 2.79,
+    "prev": 2.8,
+    "m1": 2.91,
+    "m1_date": "2026-11-13",
     "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
     "stale": null
   },
   "bei": {
-    "date": "2026-12-10",
-    "value": 2.13,
-    "prev": 2.11,
+    "date": "2026-12-11",
+    "value": 2.09,
+    "prev": 2.13,
     "m1": 2.24,
-    "m1_date": "2026-11-12",
+    "m1_date": "2026-11-13",
     "src": "US Treasury 일별 명목·실질 커브 (실질 10Y, BEI=명목−실질)",
     "stale": null
   },
   "nominal10": {
-    "date": "2026-12-10",
-    "value": 4.93
+    "date": "2026-12-11",
+    "value": 4.88
   },
   "claims": {
     "week": "2026-12-05",
@@ -1002,14 +1002,14 @@ const LIVE = {
     "source": "NFIB Small Business Economic Trends 2026-11 (2024-10 이후 최저, 53년 평균 98.0 하회)"
   },
   "dxy": {
-    "date": "2026-12-10",
-    "value": 105.669,
-    "chg": 0.97
+    "date": "2026-12-11",
+    "value": 105.493,
+    "chg": -0.17
   },
   "usdkrw": {
-    "date": "2026-12-10",
-    "value": 1328.13,
-    "chg": 0.83
+    "date": "2026-12-11",
+    "value": 1324.97,
+    "chg": 0.6
   }
 };
 /* AUTO-DATA-END */
@@ -1023,11 +1023,11 @@ const LIVE = {
     pceYoy: "+3.8%", pceCore: "+3.3%", pceMom: "+0.3%",
     unemp: "4.0%", wage: "+3.0%",
     policy: "4.00~4.25%",
-    y2: "4.78%", y10: "4.93%", y30: "5.30%", y3m: "4.36%",
-    curve: "+15bp", curve3m: "+57bp",
-    hy: "3.65%p", ig: "0.94%p", bbb: "1.18%p",
+    y2: "4.74%", y10: "4.88%", y30: "5.26%", y3m: "4.37%",
+    curve: "+14bp", curve3m: "+51bp",
+    hy: "3.76%p", ig: "0.94%p", bbb: "1.18%p",
     mich: "55.7", michPrev: "51.5", inflExp: "3.5%",
-    vix: "26.23", fg: "24.11"
+    vix: "23.25", fg: "24.46"
   };
 
   const INDICATORS_BASE = [
@@ -1041,20 +1041,20 @@ const LIVE = {
     { cat: "growth", label: "고용 · 11월", name: "미국 실업률", val: KEYS.unemp, sub: "전년 4.5% · 시간당임금 " + KEYS.wage + " YoY" },
     { cat: "rates", label: "정책금리 · 12/10", name: "연방기금 목표금리", val: KEYS.policy, cls: "up", sub: "12/10 +25bp 인상 · 내년 2회 추가 시사" },
 
-    { cat: "rates", label: "국채 · 12/10", name: "미 국채 2년물 (2Y)", val: KEYS.y2, sub: "미 재무부 일별 종가 (전일 4.78%)" },
-    { cat: "rates", label: "국채 · 12/10", name: "미 국채 10년물 (10Y)", val: KEYS.y10, sub: "30Y " + KEYS.y30 + " · 3M " + KEYS.y3m },
-    { cat: "rates", label: "커브 · 12/10", name: "장단기 금리차 (10Y-2Y)", val: KEYS.curve, sub: "10Y-3M " + KEYS.curve3m + " (전일 +14bp)" },
-    { cat: "rates", label: "신용 · 12/09", name: "하이일드 스프레드 (HY)", val: KEYS.hy, sub: "IG " + KEYS.ig + " · BBB " + KEYS.bbb + " (12/04)" },
+    { cat: "rates", label: "국채 · 12/11", name: "미 국채 2년물 (2Y)", val: KEYS.y2, sub: "미 재무부 일별 종가 (전일 4.78%)" },
+    { cat: "rates", label: "국채 · 12/11", name: "미 국채 10년물 (10Y)", val: KEYS.y10, sub: "30Y " + KEYS.y30 + " · 3M " + KEYS.y3m },
+    { cat: "rates", label: "커브 · 12/11", name: "장단기 금리차 (10Y-2Y)", val: KEYS.curve, sub: "10Y-3M " + KEYS.curve3m + " (전일 +15bp)" },
+    { cat: "rates", label: "신용 · 12/10", name: "하이일드 스프레드 (HY)", val: KEYS.hy, sub: "IG " + KEYS.ig + " · BBB " + KEYS.bbb + " (12/04)" },
 
-    { cat: "market", label: "변동성 · 12/10", name: "VIX 지수", val: KEYS.vix, cls: "up", sub: "전일비 +26.53% (전일 20.73)" },
-    { cat: "market", label: "심리 · 12/10", name: "CNN 공포탐욕지수", val: KEYS.fg, cls: "fear", sub: "극단적 공포 구간 (전일 28.83 · 전주 41.94)" },
-    { cat: "market", label: "지수 · 12/10", name: "나스닥100 선물 (NQ=F)", val: "25,933.75", cls: "fear", sub: "전일비 -3.54% (CPI·AI 자금조달 우려)" },
-    { cat: "market", label: "지수 · 12/10", name: "S&P 500", val: "7,046.57", cls: "fear", sub: "전일비 -2.91% (전일 7,258.07)" },
+    { cat: "market", label: "변동성 · 12/11", name: "VIX 지수", val: KEYS.vix, cls: "down", sub: "전일비 -11.36% (전일 26.23)" },
+    { cat: "market", label: "심리 · 12/11", name: "CNN 공포탐욕지수", val: KEYS.fg, cls: "fear", sub: "극단적 공포 구간 (전일 24.11 · 전주 33.66)" },
+    { cat: "market", label: "지수 · 12/11", name: "나스닥100 선물 (NQ=F)", val: "26,348.50", cls: "good", sub: "전일비 +1.28% (반도체·기술주 반등)" },
+    { cat: "market", label: "지수 · 12/11", name: "S&P 500", val: "7,066.17", cls: "good", sub: "전일비 +0.28% (전일 7,046.57)" },
 
-    { cat: "market", label: "원자재 · 12/10", name: "WTI 원유", val: "$81.37", sub: "전일비 -0.78%" },
-    { cat: "market", label: "원자재 · 12/10", name: "구리 선물 (HG=F)", val: "$5.50/lb", sub: "전일비 -1.33%" },
-    { cat: "market", label: "농산물 · 12/10", name: "옥수수 선물", val: "445.75¢", sub: "전일비 +1.48%" },
-    { cat: "market", label: "농산물 · 12/10", name: "소맥(밀) 선물", val: "566.25¢", sub: "전일비 +4.96%" }
+    { cat: "market", label: "원자재 · 12/11", name: "WTI 원유", val: "$76.95", sub: "전일비 -6.06%" },
+    { cat: "market", label: "원자재 · 12/11", name: "구리 선물 (HG=F)", val: "$5.49/lb", sub: "전일비 +0.25%" },
+    { cat: "market", label: "농산물 · 12/11", name: "옥수수 선물", val: "444.50¢", sub: "전일비 +2.95%" },
+    { cat: "market", label: "농산물 · 12/11", name: "소맥(밀) 선물", val: "560.00¢", sub: "전일비 +3.51%" }
   ];
 
   /* ---------- 2×2 국면 ---------- */
